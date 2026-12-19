@@ -1,0 +1,13 @@
+# OekoWirtschaft - die Sprossen-Währung
+#
+# Sprossen kaufen niemals Spielvorteile. Sie sind für Claim-Blöcke,
+# Warps, Deko und Kosmetik da - so steht es auch auf der Website.
+
+# Womit ein frischer Spieler startet.
+startguthaben: 2000.0
+# Wie oft die Konten auf die Platte geschrieben werden (in Ticks; 6000 = 5 Minuten).
+# Zusätzlich wird beim Herunterfahren immer gespeichert.
+speicherintervall: 6000
+
+# Wie viele Plätze /bestenliste anzeigt.
+bestenliste-plaetze: 10

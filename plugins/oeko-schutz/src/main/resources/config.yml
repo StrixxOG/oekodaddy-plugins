@@ -1,0 +1,74 @@
+# OekoSchutz - eigener AntiCheat
+#
+# Grundsatz: NICHT sofort bestrafen. Jede Pruefung bucht Punkte, die mit der
+# Zeit wieder verfallen; Alarm gibt es erst ab einer Schwelle. Ruckler,
+# Fahrstuehle und Boote erzeugen immer Ausreisser - wer darauf sofort
+# reagiert, sperrt ehrliche Spieler aus.
+#
+# Gegen X-Ray hilft KEINE Erkennung, sondern Papers Erz-Verschleierung.
+# Die steht in config/paper-world-defaults.yml unter anticheat.anti-xray
+# und ist eingeschaltet (engine-mode 2). ESP, Fullbright und Freecam laufen
+# rein im Client und sind serverseitig grundsaetzlich nicht erkennbar.
+
+aktiv: true
+
+# Ab wie vielen Punkten das Team benachrichtigt wird, je Pruefung.
+schwelle:
+  standard: 8
+  reichweite: 6
+  nuker: 5
+  erntebot: 3
+  fliegen: 4
+  tempo: 5
+
+# Hoechstens eine Meldung je Spieler in diesem Abstand.
+alarm-abkuehlung-sekunden: 20
+
+# Punkteabbau: alle X Sekunden um Y senken.
+verfall-takt-sekunden: 30
+verfall-pro-takt: 1
+
+# --- Reichweite ---
+# Vanilla reicht knapp 5 Bloecke. 6 laesst Luft fuer Verzoegerung.
+reichweite-max: 6.0
+
+# --- Nuker ---
+nuker-je-sekunde: 8
+
+# --- Erntebot ---
+# Erkannt wird die STREUUNG der Abstaende, nicht ihre Laenge. Ein Mensch
+# schwankt um mehr als hundert Millisekunden, ein Bot um fast nichts.
+erntebot-proben: 12
+erntebot-takt-ms: 1500
+erntebot-streuung-ms: 45.0
+
+# --- Bewegung ---
+# Nach Teleport, Beitritt, Wiedergeburt, Weltwechsel und Schaden wird eine
+# Weile gar nicht geprueft.
+schonzeit-sekunden: 5
+# So viele Schritte aufwaerts in Folge ohne Grund, bevor es zaehlt.
+fliegen-ticks: 25
+# Sprint mit Sprung schafft gut 7 Bloecke je Sekunde. 14 ist grosszuegig.
+tempo-max-je-sekunde: 14.0
+
+# ---------------------------------------------------------------------------
+# ZUTRITTSBREMSE
+#   Der Server hat eine Whitelist, Fremde kommen ohnehin nicht herein. Diese
+#   Bremse verhindert, dass ein SCHWALL von Versuchen den Server beschaeftigt,
+#   bevor die Whitelist ueberhaupt greift.
+#
+#   Gegen einen echten Volumenangriff auf die Leitung hilft das NICHT - der
+#   muesste beim Anbieter gefiltert werden, bevor er hier ankommt.
+# ---------------------------------------------------------------------------
+zutritt:
+  aktiv: true
+  # Serverweit: mehr Anmeldungen je Sekunde werden vorlaeufig abgewiesen.
+  serverweit-je-sekunde: 6
+  # Je IP: so viele Versuche im Zeitfenster.
+  versuche-je-ip: 8
+  fenster-sekunden: 60
+  # Je IP: so viele Konten gleichzeitig verbunden.
+  konten-je-ip: 2
+  text-ueberlastet: "Gerade zu viele Anmeldungen. Bitte in einem Moment erneut versuchen."
+  text-zu-oft: "Zu viele Versuche. Bitte kurz warten."
+  text-zu-viele-konten: "Von dieser Adresse sind schon genug Spieler verbunden."

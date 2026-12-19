@@ -1,0 +1,70 @@
+# OekoSpawn - Ankunftsplatz mit Torbogen
+#
+# Vorbild ist der Portalraum der grossen deutschen Citybuild-Server: ein
+# Platz zum Ankommen, von dem aus man ueberall hinkommt.
+
+spawn:
+  # Leer = die Hauptwelt. Dort wird gebaut und der Weltspawn gesetzt.
+  welt: ""
+  x: 0
+  y: 100
+  z: 0
+  radius: 16
+
+# Neue Spieler landen beim allerersten Betreten hier.
+neue-zum-spawn: true
+
+# Wohin die beiden Torbogen fuehren. Ohne x/y/z gilt der Weltspawn der
+# Zielwelt - der ist immer gueltig, auch wenn sich dort etwas aendert.
+ziele:
+  garten:
+    welt: "garteninsel"
+  stadt:
+    welt: "stadt"
+
+# ---------------------------------------------------------------------------
+# STARTERSET FARM
+# Grundausruestung beim allerersten Beitritt. Jeder Eintrag ist
+# "MATERIAL ANZAHL". Unbekannte Namen werden uebersprungen, damit ein
+# Tippfehler keinen neuen Spieler ohne Ausruestung dastehen laesst.
+# Wer es schon bekommen hat, steht in startkiste.yml im Plugin-Ordner.
+# ---------------------------------------------------------------------------
+starter-farm:
+  # In diesen Welten wird NICHT beschenkt. Der Garten hat ein eigenes
+  # Inventar (siehe OekoTaschen) - Farmwerkzeug waere dort beim naechsten
+  # Weltwechsel nicht mehr greifbar. Wer im Garten hereinkommt, bekommt
+  # sein Set, sobald er den Garten verlaesst.
+  nicht-in-welten:
+    - "garteninsel"
+  sachen:
+    - "STONE_PICKAXE 1"
+    - "STONE_AXE 1"
+    - "STONE_SHOVEL 1"
+    - "STONE_SWORD 1"
+    - "STONE_HOE 1"
+    - "BREAD 16"
+    - "TORCH 32"
+    - "OAK_SAPLING 4"
+    - "CHEST 1"
+
+# ---------------------------------------------------------------------------
+# WINTERSPAWN
+# Ein zweiter Platz, der nur in der Weihnachtszeit gilt. Der normale Spawn
+# bleibt daneben stehen - am Stichtag wird nur umgeschaltet, nichts
+# abgerissen. Die Umschaltung laeuft ueber einen Takt und braucht keinen
+# Neustart.
+#
+# Datumsangaben als JJJJ-MM-TT. ab gilt ab 00:00 dieses Tages,
+# bis gilt bis 23:59 dieses Tages.
+# ---------------------------------------------------------------------------
+winter:
+  ab: "2026-11-29"
+  bis: "2027-01-06"
+  x: 200
+  y: 100
+  z: 0
+  radius: 24
+  # Wie oft nachgesehen wird, ob der Stichtag erreicht ist (Minuten).
+  pruef-minuten: 10
+  # Schneeflocken um den Platz. 0 schaltet sie ab.
+  flocken-pro-takt: 12

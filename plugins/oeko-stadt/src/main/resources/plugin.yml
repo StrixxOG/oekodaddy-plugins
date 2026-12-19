@@ -1,0 +1,42 @@
+name: OekoStadt
+version: ${project.version}
+main: com.oekodaddy.stadt.OekoStadt
+api-version: '1.21'
+author: Ökodaddy
+description: "CityBuild - Grundstuecke kaufen, erweitern, schuetzen"
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  stadt:
+    aliases: [city, town]
+    description: "Uebersicht und Hilfe zu den Grundstuecken"
+    permission: oeko.stadt
+    permission-message: "§cDafür fehlt dir das Recht."
+  home:
+    aliases: [zuhause, plothome]
+    description: Zum eigenen Grundstueck
+    usage: "/home [Nummer|liste]"
+    permission: oeko.stadt
+    permission-message: "§cDafür fehlt dir das Recht."
+  plot:
+    aliases: [grundstueck, parcel]
+    description: "Grundstueck beanspruchen und verwalten"
+    permission: oeko.stadt
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.stadt:
+    description: "Grundstuecke"
+    default: true
+  oeko.stadt.andere:
+    description: "Fremde Grundstuecke verwalten (Moderator)"
+    default: false
+  oeko.stadt.limit.unbegrenzt:
+    description: "Unbegrenzt Grundstuecke"
+    default: false
+  oeko.stadt.*:
+    description: "Alles in der Stadt"
+    default: false
+    children:
+      oeko.stadt: true
+      oeko.stadt.andere: true
+      oeko.stadt.limit.unbegrenzt: true

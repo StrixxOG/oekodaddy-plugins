@@ -1,0 +1,23 @@
+name: OekoAufgaben
+version: ${project.version}
+main: com.oekodaddy.aufgaben.OekoAufgaben
+api-version: '1.21'
+author: Ökodaddy
+description: "Tagesaufgaben und Treuebelohnung"
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  aufgaben:
+    aliases: [quests, tasks]
+    description: "Tagesaufgaben ansehen und abholen"
+    permission: oeko.aufgaben
+    permission-message: "\u00a7cDaf\u00fcr fehlt dir das Recht."
+  taeglich:
+    aliases: [daily]
+    description: "Treuebelohnung abholen"
+    permission: oeko.aufgaben
+    permission-message: "\u00a7cDaf\u00fcr fehlt dir das Recht."
+
+permissions:
+  oeko.aufgaben:
+    description: "Tagesaufgaben und Treuebelohnung benutzen"
+    default: true

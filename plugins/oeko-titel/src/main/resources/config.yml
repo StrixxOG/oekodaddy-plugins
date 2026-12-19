@@ -1,0 +1,58 @@
+# OekoTitel - kaufbare Namenstitel
+#
+# Idee von Justin: Praefixe fuer den Namen, die man sich vom Geld aus dem
+# Haendlerverkauf kaufen kann.
+#
+# Ein gekaufter Titel ersetzt im Chat, in der Spielerliste und ueber dem
+# Kopf den Praefix der Gruppe. Wer keinen gewaehlt hat, behaelt seinen
+# Rang wie bisher - niemand verliert also etwas.
+#
+# Gekauft wird mit Sprossen. Ein Titel gehoert dem Spieler dauerhaft,
+# er kann jederzeit zwischen allen gekauften wechseln.
+#
+# "recht" ist freiwillig: steht dort etwas, braucht man zusaetzlich
+# dieses Recht. So lassen sich Titel an Ereignisse binden, die man nicht
+# kaufen kann.
+
+titel:
+
+  bergmann:
+    text: "&8[&7Bergmann&8]"
+    preis: 5000
+    item: IRON_PICKAXE
+
+  bauer:
+    text: "&2[&aBauer&2]"
+    preis: 5000
+    item: WHEAT
+
+  haendler:
+    text: "&6[&eHändler&6]"
+    preis: 15000
+    item: EMERALD
+
+  baumeister:
+    text: "&3[&bBaumeister&3]"
+    preis: 25000
+    item: BRICKS
+
+  gaertner:
+    text: "&2[&aGärtner&2]"
+    preis: 25000
+    item: OAK_SAPLING
+
+  abenteurer:
+    text: "&5[&dAbenteurer&5]"
+    preis: 50000
+    item: FILLED_MAP
+
+  legende:
+    text: "&6&l[&e&lLegende&6&l]"
+    preis: 150000
+    item: NETHER_STAR
+
+  gruender:
+    text: "&c[&4Gründer&c]"
+    preis: 0
+    item: BEACON
+    recht: "oeko.titel.gruender"

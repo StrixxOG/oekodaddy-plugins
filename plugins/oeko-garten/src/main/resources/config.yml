@@ -1,0 +1,268 @@
+# In welcher Welt der Garten spielt. /garten start fuehrt dorthin.
+welt: "garteninsel"
+# Muss zu OekoWelten passen, sonst liegen die Gaerten nicht auf den Beeten.
+parzelle-groesse: 24
+# Muss zum Wert weg in OekoWelten passen - sonst liegen die
+# Parzellengrenzen nicht auf den Inseln.
+parzelle-weg: 40
+parzelle-hoehe: 63
+parzellen-suchweite: 64
+
+# Wie weit man unter die Inselhoehe fallen darf, bevor man zurueckgeholt
+# wird. 20 heisst: ab y = parzelle-hoehe minus 20. Ziel ist die eigene
+# Parzelle, sonst der Schau-Garten, sonst der Weltspawn.
+rettung-tiefe: 20
+
+
+# Wo der Schau-Garten steht. Bewusst weit weg vom Raster der Spielerparzellen:
+# die Vergabe laeuft spiralfoermig von 0:0 nach aussen und erreicht diese
+# Gegend praktisch nie. /garten fuehrt hierher, /garten schau baut ihn neu.
+schau-x: 4000
+schau-z: 4000
+
+# OekoGarten — die Ökodaddy-Variante von „Grow a Garden"
+#
+# Der Kreislauf: Samen im Shop kaufen → auf Ackerboden pflanzen → in ECHTZEIT
+# wachsen lassen (läuft weiter, auch wenn niemand online ist) → ernten →
+# verkaufen. Der Reiz kommt nicht vom Warten, sondern von den Mutationen:
+# Wer bei Gewitter erntet, bekommt das Achtfache.
+
+# Wie oft das Shop-Angebot wechselt (Minuten).
+shop-rotation-minuten: 15
+# Wie viele Sorten gleichzeitig im Angebot stehen.
+shop-plaetze: 4
+
+# Wie oft das Wachstum nachgerechnet wird (Sekunden). Teuer ist das nicht,
+# weil nur gespeicherte Pflanzungen durchgegangen werden.
+wachstum-takt-sekunden: 20
+
+# Höchstzahl gleichzeitiger Pflanzungen pro Spieler.
+pflanzen-grenze: 40
+
+# ---------------------------------------------------------------------------
+# SORTEN
+#   zeit      = Wachstumsdauer in Minuten (Echtzeit)
+#   wert      = Grundwert in Sprossen bei Gewicht 1,0 ohne Mutation
+#   preis     = Kaufpreis im Shop
+#   gewicht   = Wie oft die Sorte im Shop auftaucht (höher = häufiger)
+#   block     = Welcher Block beim Wachsen gesetzt wird
+#   symbol    = Item im Shop- und Inventarfenster
+# ---------------------------------------------------------------------------
+sorten:
+
+  karotte:
+    name: "Karotte"
+    seltenheit: "Alltäglich"
+    zeit: 4
+    wert: 12.0
+    preis: 20.0
+    gewicht: 100
+    block: CARROTS
+    symbol: CARROT
+    modell: 1006
+
+  weizen:
+    name: "Weizen"
+    seltenheit: "Alltäglich"
+    zeit: 5
+    wert: 15.0
+    preis: 25.0
+    gewicht: 100
+    block: WHEAT
+    symbol: WHEAT
+    modell: 1012
+
+  kartoffel:
+    name: "Kartoffel"
+    seltenheit: "Alltäglich"
+    zeit: 7
+    wert: 22.0
+    preis: 35.0
+    gewicht: 90
+    block: POTATOES
+    symbol: POTATO
+    modell: 1007
+
+  rote_bete:
+    name: "Rote Bete"
+    seltenheit: "Ungewöhnlich"
+    zeit: 14
+    wert: 55.0
+    preis: 90.0
+    gewicht: 55
+    block: BEETROOTS
+    symbol: BEETROOT
+    modell: 1010
+
+  kuerbis:
+    name: "Kürbis"
+    seltenheit: "Ungewöhnlich"
+    zeit: 20
+    wert: 85.0
+    preis: 140.0
+    gewicht: 45
+    block: PUMPKIN_STEM
+    symbol: PUMPKIN
+    modell: 1008
+
+  melone:
+    name: "Melone"
+    seltenheit: "Ungewöhnlich"
+    zeit: 24
+    wert: 110.0
+    preis: 180.0
+    gewicht: 40
+    block: MELON_STEM
+    symbol: MELON
+    modell: 1009
+
+  hanf:
+    name: "Hanf"
+    seltenheit: "Selten"
+    zeit: 45
+    wert: 320.0
+    preis: 500.0
+    gewicht: 22
+    block: WHEAT
+    symbol: BAMBOO
+    # Eigenes Item-Modell aus dem Ressourcenpaket. 0 = aussehen wie das
+    # Grundmaterial. Nur so bekommt Hanf ein eigenes Bild, ohne dass JEDER
+    # Bambus im Spiel umgefaerbt wird.
+    modell: 1004
+
+  suessbeere:
+    name: "Süßbeere"
+    seltenheit: "Selten"
+    zeit: 38
+    wert: 260.0
+    preis: 420.0
+    gewicht: 25
+    block: SWEET_BERRY_BUSH
+    symbol: SWEET_BERRIES
+    modell: 1011
+
+  kakao:
+    name: "Kakao"
+    seltenheit: "Selten"
+    zeit: 52
+    wert: 380.0
+    preis: 620.0
+    gewicht: 18
+    block: WHEAT
+    symbol: COCOA_BEANS
+    modell: 1005
+
+  gluehbeere:
+    name: "Glühbeere"
+    seltenheit: "Episch"
+    zeit: 90
+    wert: 1100.0
+    preis: 1800.0
+    gewicht: 8
+    block: WHEAT
+    symbol: GLOW_BERRIES
+    modell: 1003
+
+  bambusriese:
+    name: "Bambusriese"
+    seltenheit: "Episch"
+    zeit: 80
+    wert: 950.0
+    preis: 1550.0
+    gewicht: 9
+    block: WHEAT
+    symbol: BAMBOO_BLOCK
+    modell: 1001
+
+  chorusfrucht:
+    name: "Chorusfrucht"
+    seltenheit: "Legendär"
+    zeit: 180
+    wert: 4200.0
+    preis: 7000.0
+    gewicht: 2
+    block: WHEAT
+    symbol: CHORUS_FRUIT
+    modell: 1002
+
+  weltenbaum:
+    name: "Weltenbaum-Setzling"
+    seltenheit: "Legendär"
+    zeit: 240
+    wert: 7500.0
+    preis: 12000.0
+    gewicht: 1
+    block: WHEAT
+    symbol: OAK_SAPLING
+    modell: 1013
+
+# ---------------------------------------------------------------------------
+# MUTATIONEN
+#   Werden beim ERNTEN bestimmt, nicht beim Pflanzen — es lohnt sich also,
+#   auf das richtige Wetter zu warten. Es gilt immer nur die wertvollste.
+#   chance = Wahrscheinlichkeit in Prozent, wenn die Bedingung zutrifft
+#   bedingung: regen | gewitter | schnee | nacht | tag | immer
+# ---------------------------------------------------------------------------
+mutationen:
+  regenbogen:
+    name: "Regenbogen"
+    farbe: "§d"
+    faktor: 50.0
+    bedingung: immer
+    chance: 0.2
+  golden:
+    name: "Golden"
+    farbe: "§6"
+    faktor: 20.0
+    bedingung: immer
+    chance: 1.0
+  gewittert:
+    name: "Gewittert"
+    farbe: "§e"
+    faktor: 8.0
+    bedingung: gewitter
+    chance: 70.0
+  gefroren:
+    name: "Gefroren"
+    farbe: "§b"
+    faktor: 5.0
+    bedingung: schnee
+    chance: 60.0
+  mondlicht:
+    name: "Mondlicht"
+    farbe: "§9"
+    faktor: 3.0
+    bedingung: nacht
+    chance: 35.0
+  nass:
+    name: "Nass"
+    farbe: "§3"
+    faktor: 2.0
+    bedingung: regen
+    chance: 80.0
+  sonnengekuesst:
+    name: "Sonnengeküsst"
+    farbe: "§6"
+    faktor: 1.8
+    bedingung: tag
+    chance: 20.0
+
+# Gewichtsspanne beim Ernten. Der Wert wird damit multipliziert.
+gewicht-min: 0.65
+gewicht-max: 1.45
+# Seltener Volltreffer: Chance in Prozent auf ein Prachtexemplar und dessen Faktor.
+prachtexemplar-chance: 3.0
+prachtexemplar-faktor: 2.5
+
+# ---------------------------------------------------------------------------
+# STARTERSET GARTEN
+# Wer zum ersten Mal in die Gartenwelt kommt, bekommt das hier - einmalig.
+# Ohne Samen kann ein neuer Spieler nichts anfangen, denn Saatgut kostet Geld.
+# Wer es schon bekommen hat, steht in startergarten.yml im Plugin-Ordner.
+# ---------------------------------------------------------------------------
+starter-garten:
+  giesskanne: true
+  samen:
+    karotte: 3
+    weizen: 3
+    kartoffel: 2

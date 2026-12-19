@@ -1,0 +1,61 @@
+# OekoWelten — eigene Welten für Garten und Stadt
+#
+# Beide Welten folgen demselben Muster: Parzellen mit Wegen dazwischen.
+# Die Stadt benutzt dieselben Maße wie OekoStadt — sonst läge das sichtbare
+# Straßenraster nicht auf den Grundstücksgrenzen.
+
+welten:
+
+  # Gartenwelt: kleine Beete, schmale Kieswege zwischen den Parzellen
+  # Gartenwelt: jede Parzelle eine eigene INSEL, dazwischen Leere.
+  # Vorbild SkyBlock. Der Abstand ist bewusst gross, damit die Inseln
+  # fuer sich stehen und man den Nachbarn nicht im Nacken hat.
+  garteninsel:
+    feld: 24
+    weg: 40
+    hoehe: 63
+    # Festes Biom. Ohne das gilt die Vanilla-Verteilung, und in
+    # kalten Biomen friert das Wasser in den Beeten zu Eis.
+    biom: PLAINS
+    oben: GRASS_BLOCK
+    # Keine Wege mehr - zwischen den Inseln ist nichts.
+    belag: ""
+    strich: ""
+    unter: DIRT
+    tief: STONE
+    # Fertige Beete, aussen zwei Bloecke Grasrand zum Laufen.
+    rand: 2
+    beet: FARMLAND
+    wasser: WATER
+    # Laternen standen auf den Wegen - die gibt es nicht mehr.
+    laterne-pfosten: ""
+    laterne-licht: ""
+    laterne-hoehe: 4
+    # Inselbetrieb: Wegfelder bleiben leer, und die Insel ist nur ein
+    # paar Bloecke dick statt massiv bis zum Weltboden.
+    insel: true
+    insel-tiefe: 5
+
+  # Stadtwelt: 32×32-Grundstücke mit 5 Blöcken Straße — identisch zu
+  # plot-groesse und strassen-breite in OekoStadt. Ändert man das hier,
+  # muss es dort mitgeändert werden.
+  stadt:
+    feld: 32
+    weg: 5
+    hoehe: 63
+    # Festes Biom. Ohne das gilt die Vanilla-Verteilung, und in
+    # kalten Biomen friert das Wasser in den Beeten zu Eis.
+    biom: PLAINS
+    oben: GRASS_BLOCK
+    belag: SMOOTH_STONE
+    strich: WHITE_CONCRETE
+    unter: DIRT
+    tief: STONE
+    # Die Stadt braucht keine Beete - die Grundstücke bleiben Wiese.
+    rand: 0
+    beet: ""
+    wasser: ""
+    # An jeder Kreuzung eine Laterne: Zaunpfosten mit Laterne obendrauf.
+    laterne-pfosten: OAK_FENCE
+    laterne-licht: LANTERN
+    laterne-hoehe: 4

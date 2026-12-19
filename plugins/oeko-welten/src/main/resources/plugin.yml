@@ -1,0 +1,62 @@
+name: OekoWelten
+version: ${project.version}
+main: com.oekodaddy.welten.OekoWelten
+api-version: '1.21'
+author: Ökodaddy
+description: "Eigene Welten fuer Garten und Stadt, mit Strassenraster"
+depend: [OekoAPI]
+commands:
+  welten:
+    aliases: [worlds, world]
+    description: "Welten verwalten, nur fuer die Verwaltung"
+    permission: oeko.welten
+    permission-message: "§cDafür fehlt dir das Recht."
+  stadtlaternen:
+    aliases: [citylamps, lanterns]
+    description: Laternen in die Mitte der Kreuzung versetzen
+    usage: "/stadtlaternen [Radius]"
+    permission: oeko.welten
+    permission-message: "§cDafür fehlt dir das Recht."
+
+  tag:
+    aliases: [day]
+    description: Tag machen
+    permission: oeko.welten.wetter
+  mittag:
+    aliases: [noon]
+    description: Mittag machen
+    permission: oeko.welten.wetter
+  nacht:
+    aliases: [night]
+    description: Nacht machen
+    permission: oeko.welten.wetter
+  sonne:
+    aliases: [sun, clear]
+    description: Wetter aufklaren
+    permission: oeko.welten.wetter
+  regen:
+    aliases: [rain]
+    description: Regen machen
+    permission: oeko.welten.wetter
+  gewitter:
+    aliases: [storm, thunder]
+    description: Gewitter machen
+    permission: oeko.welten.wetter
+  bedrockweg:
+    aliases: [nobedrock]
+    description: Bedrock in schon erzeugten Chunks abtragen
+    usage: "/bedrockweg [Radius]"
+    permission: oeko.welten
+  biomglaetten:
+    aliases: [smoothbiome]
+    description: Alle Biome im Umkreis auf ein mildes setzen
+    usage: "/biomglaetten [Radius]"
+    permission: oeko.welten
+
+permissions:
+  oeko.welten.wetter:
+    description: "Tageszeit und Wetter stellen"
+    default: op
+  oeko.welten:
+    description: "Weltverwaltung"
+    default: op

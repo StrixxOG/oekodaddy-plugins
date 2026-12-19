@@ -1,0 +1,7 @@
+# OekoReisen — Heimatpunkte, Warps und Spielerteleport
+
+# Wie viele Heimatpunkte ein Spieler setzen darf.
+heime-pro-spieler: 3
+
+# Wie lange eine /tpa-Anfrage gültig bleibt (Sekunden).
+tpa-frist-sekunden: 60

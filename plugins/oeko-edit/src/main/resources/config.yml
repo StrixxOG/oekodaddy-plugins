@@ -1,0 +1,12 @@
+# OekoEdit — der eigene Welteditor
+#
+# Markiere zwei Ecken mit der goldenen Axt (Linksklick = Ecke 1,
+# Rechtsklick = Ecke 2), dann wirken die Befehle auf den Quader dazwischen.
+
+# Obergrenze für eine einzelne Aktion. Schützt davor, dass ein vertippter
+# Radius den Server minutenlang blockiert.
+block-grenze: 200000
+
+# Wie viele Schritte pro Spieler rückgängig gemacht werden können.
+# Jeder Schritt hält die vorherigen Blöcke im Speicher — tiefer = mehr RAM.
+verlauf-tiefe: 15

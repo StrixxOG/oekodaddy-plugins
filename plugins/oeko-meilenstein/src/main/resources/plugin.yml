@@ -1,0 +1,12 @@
+name: OekoMeilenstein
+version: ${project.version}
+main: com.oekodaddy.meilenstein.OekoMeilenstein
+api-version: '1.21'
+author: Ökodaddy
+description: "Langzeit-Quests mit verzauberten Belohnungen"
+depend: [OekoAPI,OekoWirtschaft]
+commands:
+  meilenstein:
+    aliases: [quests, quest, milestones]
+    description: "Langzeit-Quests mit verzauberten Belohnungen"
+    usage: "/meilenstein | /meilenstein liste"

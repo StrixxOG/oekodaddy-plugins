@@ -1,0 +1,102 @@
+name: OekoReisen
+version: ${project.version}
+main: com.oekodaddy.reisen.OekoReisen
+api-version: '1.21'
+author: Ökodaddy
+description: "Heimatpunkte, Warps und Spielerteleport"
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  heim:
+    aliases: [myhome]
+    description: "Zum gesetzten Heim zurueckkehren"
+    permission: oeko.reisen.heim
+    permission-message: "§cDafür fehlt dir das Recht."
+  setzeheim:
+    aliases: [sethome]
+    description: setze your home
+    permission: oeko.reisen.heim
+    permission-message: "§cDafür fehlt dir das Recht."
+  heimliste:
+    aliases: [homes, homelist]
+    description: list your homes
+    permission: oeko.reisen.heim
+    permission-message: "§cDafür fehlt dir das Recht."
+  warp:
+    aliases: [reise]
+    description: teleport to warp
+    permission: oeko.reisen.warp
+    permission-message: "§cDafür fehlt dir das Recht."
+  setzwarp:
+    aliases: [setwarp]
+    description: set a warp
+    permission: oeko.warp.setzen
+    permission-message: "§cDafür fehlt dir das Recht."
+  warps:
+    aliases: [warplist, reisen]
+    description: list warps
+    permission: oeko.reisen.warp
+    permission-message: "§cDafür fehlt dir das Recht."
+  tpa:
+    aliases: [tpask]
+    description: teleport request
+    permission: oeko.reisen.tpa
+    permission-message: "§cDafür fehlt dir das Recht."
+  tpja:
+    aliases: [tpaccept, tpyes]
+    description: accept teleport
+    permission: oeko.reisen.tpa
+    permission-message: "§cDafür fehlt dir das Recht."
+  tpnein:
+    aliases: [tpdeny, tpno]
+    description: deny teleport
+    permission: oeko.reisen.tpa
+    permission-message: "§cDafür fehlt dir das Recht."
+  zurueck:
+    aliases: [back]
+    description: Zurueck zum letzten Teleport oder Sterbeort
+    permission: oeko.reisen.zurueck
+    permission-message: "§cDafür fehlt dir das Recht."
+  spawn:
+    aliases: [startpunkt]
+    description: teleport to spawn
+    permission: oeko.reisen.spawn
+    permission-message: "§cDafür fehlt dir das Recht."
+  setzspawn:
+    aliases: [setspawn]
+    description: set spawn
+    permission: oeko.admin
+    permission-message: "§cDafür fehlt dir das Recht."
+  tpher:
+    aliases: [tpahere]
+    description: Einen Spieler zu sich holen
+    permission: oeko.reisen.tpa
+    permission-message: "§cDafür fehlt dir das Recht."
+permissions:
+  oeko.reisen.heim:
+    description: "Heime auflisten"
+    default: true
+  oeko.reisen.spawn:
+    description: "Zum Spawn"
+    default: true
+  oeko.reisen.tpa:
+    description: "Anfrage ablehnen"
+    default: true
+  oeko.reisen.warp:
+    description: "Warps auflisten"
+    default: true
+  oeko.reisen.zurueck:
+    description: "Zum vorherigen Ort"
+    default: true
+  oeko.warp.setzen:
+    description: "Warp anlegen (Moderator)"
+    default: false
+  oeko.reisen.*:
+    description: "Alles beim Reisen"
+    default: false
+    children:
+      oeko.reisen.heim: true
+      oeko.reisen.warp: true
+      oeko.reisen.tpa: true
+      oeko.reisen.spawn: true
+      oeko.reisen.zurueck: true
+      oeko.warp.setzen: true

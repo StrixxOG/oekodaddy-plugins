@@ -1,0 +1,34 @@
+# OekoFarm - Farmwelt mit eigenem Nether und End
+#
+# Die Welten werden ganz normal erzeugt: Hoehlen, Doerfer, Erze, alles da.
+# Nur der Ankunftsplatz wird gebaut, und die ersten Bloecke darum sind
+# gesichert, damit der Bereich vor dem Tor nicht zum Mondkrater wird.
+
+welt: farm
+welt-nether: farm_nether
+welt-end: farm_end
+
+# Wie weit um den Platz herum nicht abgebaut werden darf.
+schutz-radius: 500
+
+spawn:
+  # Groesse der gebauten Platte
+  radius: 24
+  farm:
+    x: 0
+    y: 90
+    z: 0
+  farm_nether:
+    x: 0
+    y: 64
+    z: 0
+  farm_end:
+    x: 0
+    y: 80
+    z: 0
+
+# Wird vom Plugin selbst gesetzt: wo der Platz schon steht.
+# Auf false setzen, um ihn beim naechsten Start neu bauen zu lassen.
+gebaut/farm: false
+gebaut/farm_nether: false
+gebaut/farm_end: false

@@ -1,0 +1,22 @@
+name: OekoFarm
+version: ${project.version}
+main: com.oekodaddy.farm.OekoFarm
+api-version: "1.21"
+author: Ökodaddy
+description: "Farmwelt mit geschuetztem Spawn, Nether und End"
+depend: [OekoAPI]
+commands:
+  farm:
+    aliases: [farmwelt, farmworld]
+    description: Zur Farmwelt, in den Nether oder ins End
+    usage: "/farm [nether|end|bauen]"
+    permission: oeko.farm
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.farm:
+    description: "Die Farmwelt betreten"
+    default: true
+  oeko.farm.bauen:
+    description: "Im geschuetzten Ring bauen"
+    default: op

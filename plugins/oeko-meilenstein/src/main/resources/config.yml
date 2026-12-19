@@ -1,0 +1,95 @@
+# OekoMeilenstein - Langzeit-Quests
+#
+# Idee von Justin: Quests im CityBuild, bei denen man fuer viel Arbeit
+# einen verzauberten Gegenstand bekommt - z.B. 1000 Stein abbauen fuer
+# eine besondere Spitzhacke.
+#
+# Unterschied zu den Tagesaufgaben: Die hier laufen ueber Wochen, zaehlen
+# lebenslang weiter und zahlen KEIN Geld, sondern einen Gegenstand.
+# Jeder Meilenstein genau einmal pro Spieler.
+#
+# WICHTIG: Selbst gesetzte Bloecke zaehlen beim Abbauen NICHT. Sonst
+# legt man einen Stapel Pflastersteine hin und baut ihn wieder ab.
+
+# Wie oft der Fortschritt auf die Platte geschrieben wird (Minuten).
+speichern-minuten: 5
+
+# Ab wie vielen Prozent eine Zwischenmeldung im Chat kommt.
+meldung-bei-prozent: [25, 50, 75]
+
+# In welchen Welten gezaehlt wird. Leer = ueberall ausser im Garten.
+# Der Garten hat eigene Aufgaben und ein eigenes Inventar.
+nicht-in-welten:
+  - "garteninsel"
+
+meilensteine:
+
+  steinbrecher:
+    art: stein
+    ziel: 1000
+    titel: "Steinbrecher"
+    text: "Bau 1000 Steinbloecke ab"
+    item: DIAMOND_PICKAXE
+    name: "§b§lSteinbrecher"
+    lore:
+      - "§7Meilenstein: 1000 Steinbloecke"
+      - "§8Von Hand verdient, nicht gekauft."
+    zauber:
+      efficiency: 4
+      unbreaking: 3
+      mending: 1
+
+  schatzgraeber:
+    art: erz
+    ziel: 250
+    titel: "Schatzgräber"
+    text: "Bau 250 Erzbloecke ab"
+    item: DIAMOND_PICKAXE
+    name: "§6§lSchatzgräber"
+    lore:
+      - "§7Meilenstein: 250 Erze"
+    zauber:
+      fortune: 3
+      unbreaking: 3
+
+  holzfaeller:
+    art: holz
+    ziel: 500
+    titel: "Holzfäller"
+    text: "Bau 500 Stämme ab"
+    item: DIAMOND_AXE
+    name: "§a§lHolzfäller"
+    lore:
+      - "§7Meilenstein: 500 Stämme"
+      - "§8Denk ans Grünkonto - nachpflanzen!"
+    zauber:
+      efficiency: 4
+      unbreaking: 3
+
+  erdbeweger:
+    art: erde
+    ziel: 2000
+    titel: "Erdbeweger"
+    text: "Bau 2000 Bloecke Erde, Sand oder Kies ab"
+    item: DIAMOND_SHOVEL
+    name: "§e§lErdbeweger"
+    lore:
+      - "§7Meilenstein: 2000 Bloecke"
+    zauber:
+      efficiency: 5
+      unbreaking: 3
+
+  baumeister:
+    art: bauen
+    ziel: 3000
+    titel: "Baumeister"
+    text: "Setz 3000 Bloecke"
+    item: NETHERITE_PICKAXE
+    name: "§d§lBaumeister"
+    lore:
+      - "§7Meilenstein: 3000 gesetzte Bloecke"
+      - "§8Für alle, die die Stadt gebaut haben."
+    zauber:
+      efficiency: 5
+      unbreaking: 3
+      mending: 1

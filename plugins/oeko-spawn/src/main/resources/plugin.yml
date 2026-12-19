@@ -1,0 +1,33 @@
+name: OekoSpawn
+version: ${project.version}
+main: com.oekodaddy.spawnhub.OekoSpawn
+api-version: '1.21'
+author: Ökodaddy
+description: "Spawn mit Durchlauf-Portalen"
+depend: [OekoAPI]
+commands:
+  hub:
+    aliases: [lobby]
+    description: "Zum Spawn"
+    permission: oeko.spawn
+    permission-message: "\u00a7cDafuer fehlt dir das Recht."
+  portal:
+    aliases: [gate]
+    description: "Spawn verwalten"
+    permission: oeko.spawn
+    permission-message: "\u00a7cDafuer fehlt dir das Recht."
+  startset:
+    aliases: [starterkit, kit]
+    description: "Das Starterset holen"
+    usage: "/startset | /startset neu <Spieler>"
+
+permissions:
+  oeko.spawn:
+    description: "Zum Spawn kommen"
+    default: true
+  oeko.spawn.bauen:
+    description: "Den Spawn neu aufbauen"
+    default: op
+  oeko.startset.neu:
+    description: "Jemandem das Starterset neu geben"
+    default: op

@@ -1,0 +1,10 @@
+# OekoLaden — Spielershops per Truhe und Schild
+#
+# Truhe hinstellen, Ware hineinlegen, Schild daran hängen:
+#   Zeile 1: [Laden]
+#   Zeile 2: Menge je Kauf
+#   Zeile 3: Preis in Sprossen
+# Rechtsklick kauft, Shift-Rechtsklick verkauft an den Laden.
+
+# Höchstzahl Läden pro Spieler. 0 = unbegrenzt.
+laeden-pro-spieler: 20

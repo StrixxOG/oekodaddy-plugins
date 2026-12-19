@@ -1,0 +1,46 @@
+name: OekoGarten
+version: ${project.version}
+main: com.oekodaddy.garten.OekoGarten
+api-version: '1.21'
+author: Ökodaddy
+description: "Grow-a-Garden-Variante - Samen, Echtzeit-Wachstum, Mutationen"
+softdepend: [OekoAufgaben]
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  garten:
+    aliases: [garden]
+    description: "Uebersicht und Hilfe zum Garten"
+    permission: oeko.garten
+    permission-message: "§cDafür fehlt dir das Recht."
+  gartenshop:
+    aliases: [gardenshop, seedshop]
+    description: "Samenladen, wechselt alle 15 Minuten"
+    permission: oeko.garten
+    permission-message: "§cDafür fehlt dir das Recht."
+  gartenliste:
+    aliases: [gardenlist]
+    description: "Die groessten Ernten aller Zeiten"
+    permission: oeko.garten
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.garten:
+    description: "Bestenliste der Ernten"
+    default: true
+  oeko.garten.andere:
+    description: "Fremde Pflanzungen ernten (Moderator)"
+    default: false
+  oeko.garten.schau:
+    description: "Schau-Garten neu bauen"
+    default: op
+  oeko.garten.limit.unbegrenzt:
+    description: "Unbegrenzt pflanzen"
+    default: false
+  oeko.garten.*:
+    description: "Alles im Garten"
+    default: false
+    children:
+      oeko.garten: true
+      oeko.garten.andere: true
+      oeko.garten.schau: true
+      oeko.garten.limit.unbegrenzt: true

@@ -1,0 +1,23 @@
+name: OekoBerufe
+version: ${project.version}
+main: com.oekodaddy.berufe.OekoBerufe
+api-version: '1.21'
+author: Ökodaddy
+description: "Berufe mit Lohn fuer Arbeit"
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  beruf:
+    aliases: [job]
+    description: "Eigenen Beruf ansehen oder wechseln"
+    permission: oeko.beruf
+    permission-message: "§cDafür fehlt dir das Recht."
+  berufe:
+    aliases: [jobs]
+    description: "Alle Berufe mit ihren Loehnen auflisten"
+    permission: oeko.beruf
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.beruf:
+    description: "Berufe ansehen"
+    default: true

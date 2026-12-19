@@ -1,0 +1,7 @@
+name: OekoAPI
+version: 1.0.0
+main: com.oekodaddy.api.OekoAPI
+api-version: '1.21'
+author: Ökodaddy
+description: Gemeinsame Schnittstellen aller Ökodaddy-Plugins. Tut selbst nichts.
+load: STARTUP

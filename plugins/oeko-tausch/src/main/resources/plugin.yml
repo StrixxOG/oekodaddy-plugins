@@ -1,0 +1,20 @@
+name: OekoTausch
+version: ${project.version}
+main: com.oekodaddy.tausch.OekoTausch
+api-version: "1.21"
+author: Ökodaddy
+description: "Handel zwischen Spielern mit Items und Sprossen"
+depend: [OekoAPI]
+softdepend: [OekoWirtschaft]
+commands:
+  tausch:
+    aliases: [trade, handel]
+    description: Mit einem Mitspieler tauschen
+    usage: "/tausch <Spieler> | ja | nein | geld <Betrag> | ab"
+    permission: oeko.tausch
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.tausch:
+    description: "Mit anderen tauschen"
+    default: true

@@ -1,0 +1,42 @@
+name: OekoWirtschaft
+version: ${project.version}
+main: com.oekodaddy.wirtschaft.OekoWirtschaft
+api-version: '1.21'
+author: Ökodaddy
+description: Sprossen – die Währung des Ökodaddy-Netzwerks
+depend: [OekoAPI]
+commands:
+  sprossen:
+    aliases: [money, balance, bal]
+    description: "Kontostand ansehen, eigener oder fremder"
+    permission: oeko.wirtschaft
+    permission-message: "§cDafür fehlt dir das Recht."
+  zahlen:
+    aliases: [pay]
+    description: "Sprossen an einen Spieler ueberweisen"
+    permission: oeko.wirtschaft.zahlen
+    permission-message: "§cDafür fehlt dir das Recht."
+  oekoeco:
+    aliases: [eco, economy]
+    description: "Konten verwalten: gutschreiben, abbuchen, setzen"
+    permission: oeko.admin
+    permission-message: "§cDafür fehlt dir das Recht."
+  bestenliste:
+    aliases: [baltop, leaderboard]
+    description: "Die zehn reichsten Spieler"
+    permission: oeko.wirtschaft
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.wirtschaft:
+    description: "Bestenliste ansehen"
+    default: true
+  oeko.wirtschaft.zahlen:
+    description: "Sprossen ueberweisen"
+    default: true
+  oeko.wirtschaft.*:
+    description: "Alles bei der Wirtschaft"
+    default: false
+    children:
+      oeko.wirtschaft: true
+      oeko.wirtschaft.zahlen: true

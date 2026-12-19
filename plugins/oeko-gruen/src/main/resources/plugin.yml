@@ -1,0 +1,23 @@
+name: OekoGruen
+version: ${project.version}
+main: com.oekodaddy.gruen.OekoGruen
+api-version: '1.21'
+author: Ökodaddy
+description: Grünkonto - nachpflanzen zahlt sich aus
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  gruen:
+    aliases: [green]
+    description: "Das eigene Gruenkonto ansehen"
+    permission: oeko.gruen
+    permission-message: "§cDafür fehlt dir das Recht."
+  gruenliste:
+    aliases: [greenlist]
+    description: "Die zehn gruensten Spieler"
+    permission: oeko.gruen
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.gruen:
+    description: "Gruen-Bestenliste"
+    default: true

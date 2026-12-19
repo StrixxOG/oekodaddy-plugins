@@ -1,0 +1,78 @@
+# OekoStadt — CityBuild-Grundstücke
+#
+# Die Stadtwelt ist ein Raster aus quadratischen Grundstücken mit Straßen
+# dazwischen. Wer auf einem freien Grundstück steht, kann es mit /stadt kaufen
+# erwerben. Auf fremden Grundstücken kann niemand bauen oder abbauen.
+
+# In welcher Welt das Raster gilt. Leer lassen = in allen Welten.
+# Sobald die eigene Stadt-Instanz steht, hier deren Weltnamen eintragen.
+welt: "stadt"
+
+# Kantenlänge eines Grundstücks in Blöcken.
+plot-groesse: 32
+
+# Breite der Straße zwischen zwei Grundstücken.
+# Die Straße gehört niemandem und ist immer geschützt.
+strassen-breite: 5
+
+# Was das erste Grundstück kostet.
+# Das erste Grundstueck ist gratis.
+erstes-gratis: true
+
+grundpreis: 2500.0
+
+# Jedes weitere Grundstück desselben Spielers kostet das Vielfache davon.
+# 1.6 heißt: zweites 4.000, drittes 6.400, viertes 10.240 …
+# Das hält die Stadt offen, statt dass einer alles aufkauft.
+preis-steigerung: 1.6
+
+# Wie viel beim Zurückverkaufen erstattet wird (Anteil vom Kaufpreis).
+rueckkauf-anteil: 0.6
+
+# Höchstzahl Grundstücke pro Spieler.
+plots-pro-spieler: 6
+
+# Darf auf der Straße gebaut werden? Normalerweise nein —
+# sonst zerlegt der Erste das Stadtbild.
+strasse-bebaubar: false
+
+# Was es kostet, zwei eigene Grundstuecke zusammenzulegen. Die Strasse
+# dazwischen verschwindet dabei und wird zu Wiese.
+zusammenlegen-preis: 5000.0
+
+# Womit die Strasse wieder aufgebaut wird, wenn eine Zusammenlegung durch
+# einen Verkauf aufgeloest wird. Muss zu OekoWelten passen.
+strasse-belag: SMOOTH_STONE
+strasse-strich: WHITE_CONCRETE
+
+# ---------------------------------------------------------------------------
+# GRUNDSTUECKS-EINSTELLUNGEN
+#   Was gilt, solange der Besitzer nichts anderes eingestellt hat.
+#   Umschalten im Spiel mit /stadt flaggen.
+# ---------------------------------------------------------------------------
+flaggen-vorgabe:
+  # Duerfen Fremde das Grundstueck betreten?
+  betreten: true
+  # Spawnen Monster und Tiere?
+  mobs: true
+  # Richten Creeper und TNT Schaden an? Bewusst aus - das ist der Schalter,
+  # den man nach dem ersten Creeper sowieso sucht.
+  explosionen: false
+  # Duerfen Fremde Tueren und Truhen benutzen?
+  interagieren: false
+  # Darf sich Feuer ausbreiten?
+  feuer: false
+  # Duerfen sich Spieler hier schlagen?
+  pvp: false
+
+# ---------------------------------------------------------------------------
+# STADTPLATZ
+#   Das reservierte Rasterfeld fuer den Ankunftsplatz. Es laesst sich nicht
+#   kaufen, und /stadt fuehrt dorthin. Aufgebaut wird es mit /stadt spawn bauen.
+# ---------------------------------------------------------------------------
+stadt-spawn:
+  gx: -1
+  gz: -1
+
+# Hoehe des Stadtbodens. Muss zu hoehe in OekoWelten passen.
+boden-hoehe: 63

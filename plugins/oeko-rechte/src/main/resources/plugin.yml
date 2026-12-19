@@ -1,0 +1,36 @@
+name: OekoRechte
+version: ${project.version}
+main: com.oekodaddy.rechte.OekoRechte
+api-version: '1.21'
+author: Ökodaddy
+description: "Rechte und Gruppen - Vorbild GroupManager, Code eigen"
+depend: [OekoAPI]
+commands:
+  rechte:
+    aliases: [perms, permissions]
+    description: "Gruppen und Berechtigungen ansehen und aendern"
+    permission: oeko.rechte
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.rechte:
+    description: "Rechteverwaltung"
+    default: op
+  oeko.admin:
+    description: "Verwaltungsrechte in allen Oeko-Plugins"
+    default: op
+  oeko.*:
+    description: "ALLES. Nur fuer den Verwaltungsrang - niemals an eine Spielergruppe haengen."
+    default: false
+    children:
+      oeko.admin: true
+      oeko.rechte: true
+      oeko.welten: true
+      oeko.edit: true
+      oeko.garten.*: true
+      oeko.stadt.*: true
+      oeko.laden.*: true
+      oeko.reisen.*: true
+      oeko.wirtschaft.*: true
+      oeko.gruen: true
+      oeko.beruf: true

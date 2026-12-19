@@ -1,0 +1,47 @@
+# OekoRechte — Gruppen und Berechtigungen
+#
+# Vorbild ist das Konzept des alten GroupManager: Gruppen erben voneinander,
+# jede Gruppe hat Rechte und einen Präfix, einzelne Spieler können zusätzliche
+# Rechte bekommen. Der Code ist komplett eigen.
+#
+# Die eigentlichen Daten stehen in rechte.yml, nicht hier.
+
+# Wie oft die Daten auf die Platte geschrieben werden (Ticks; 6000 = 5 Min).
+speicherintervall: 6000
+
+# Soll der Präfix der Gruppe im Chat vor den Namen gesetzt werden?
+chat-praefix: true
+
+# In welcher Gruppe neue Spieler landen. Frueher hiess sie fest "standard";
+# jetzt kann der Rang heissen, wie er soll. Fehlt die Gruppe, wird sie beim
+# Start angelegt. Loeschen laesst sie sich nicht.
+standard-gruppe: bauer
+
+# ---------------------------------------------------------------------------
+# CHAT
+#   Form:  RANG | Name » Nachricht
+#   Ohne Rang entfaellt der Trenner, sonst stuende ein nackter Strich da.
+# ---------------------------------------------------------------------------
+chat:
+  trenner: " &8| &f"
+  pfeil: " &8\u00bb &7"
+
+# ---------------------------------------------------------------------------
+# SPIELERLISTE (TAB)
+#   Platzhalter: %spieler% %rang% %online% %max% %welt% %ping%
+# ---------------------------------------------------------------------------
+tab:
+  kopf:
+    - ""
+    - "&2&l\u2726 &a&l\u00d6KODADDY &2&l\u2726"
+    - "&7Gr\u00fcn leben. L\u00e4ssig bleiben."
+    - "&8Welt: &f%welt%"
+    - ""
+  fuss:
+    - ""
+    - "&7Online: &a%online%&7/&a%max%    &8|    &7Ping: &a%ping%&7ms"
+    - "&2mc.oekodaddy.com"
+    - ""
+  # Wie oft Kopf und Fuss neu geschickt werden, damit sich die Zahlen
+  # aktualisieren.
+  takt-sekunden: 5

@@ -1,0 +1,67 @@
+# OekoBerufe — Arbeit, die sich lohnt
+#
+# Bewusst KEIN Beruf fürs reine Erzgraben: Geld gibt es fürs Aufbauen,
+# nicht fürs Ausräumen. Das ist die Economy-Übersetzung der Hausregeln.
+
+berufe-pro-spieler: 2
+
+berufe:
+  gaertner:
+    name: "Gärtner"
+    beschreibung: "Ernten, pflanzen, kompostieren"
+    abbauen:
+      WHEAT: 1.2
+      CARROTS: 1.2
+      POTATOES: 1.2
+      BEETROOTS: 1.4
+      PUMPKIN: 2.0
+      MELON: 1.8
+    setzen:
+      WHEAT: 0.4
+      CARROTS: 0.4
+      POTATOES: 0.4
+  foerster:
+    name: "Förster"
+    beschreibung: "Holz schlagen — und nachpflanzen"
+    abbauen:
+      OAK_LOG: 1.0
+      BIRCH_LOG: 1.0
+      SPRUCE_LOG: 1.0
+      JUNGLE_LOG: 1.2
+    setzen:
+      OAK_SAPLING: 3.0
+      BIRCH_SAPLING: 3.0
+      SPRUCE_SAPLING: 3.0
+  imker:
+    name: "Imker"
+    beschreibung: "Bienen, Honig, Blüten"
+    abbauen:
+      BEEHIVE: 6.0
+      BEE_NEST: 8.0
+    setzen:
+      BEEHIVE: 4.0
+      SUNFLOWER: 1.0
+      POPPY: 0.6
+  techniker:
+    name: "Techniker"
+    beschreibung: "Redstone, Kupfer, Automatisierung"
+    setzen:
+      REDSTONE_WIRE: 0.8
+      REPEATER: 1.5
+      COMPARATOR: 1.5
+      HOPPER: 2.5
+      COPPER_BLOCK: 1.2
+  baumeister:
+    name: "Baumeister"
+    beschreibung: "Bauen in der Siedlung"
+    setzen:
+      STONE_BRICKS: 0.3
+      OAK_PLANKS: 0.3
+      GLASS: 0.5
+      TERRACOTTA: 0.4
+  fischer:
+    name: "Fischer"
+    beschreibung: "Angeln am Wasser"
+    abbauen:
+      KELP: 0.5
+      SEAGRASS: 0.4

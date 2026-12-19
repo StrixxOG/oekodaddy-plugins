@@ -1,0 +1,27 @@
+name: OekoLaden
+version: ${project.version}
+main: com.oekodaddy.laden.OekoLaden
+api-version: '1.21'
+author: Ökodaddy
+description: "Spielershops per Truhe und Schild"
+depend: [OekoAPI, OekoWirtschaft]
+commands:
+  laden:
+    aliases: [shop, store]
+    description: "Eigenen Spielershop anlegen und verwalten"
+    permission: oeko.laden
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.laden:
+    description: "Spielerlaeden"
+    default: true
+  oeko.laden.andere:
+    description: "Fremde Laeden verwalten (Moderator)"
+    default: false
+  oeko.laden.*:
+    description: "Alles bei den Laeden"
+    default: false
+    children:
+      oeko.laden: true
+      oeko.laden.andere: true

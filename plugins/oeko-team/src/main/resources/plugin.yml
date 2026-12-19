@@ -1,0 +1,40 @@
+name: OekoTeam
+version: ${project.version}
+main: com.oekodaddy.team.OekoTeam
+api-version: "1.21"
+author: Ökodaddy
+description: "Kick und Bann mit Pflichtbegruendung und Discord-Log"
+depend: [OekoAPI]
+commands:
+  kick:
+    aliases: [rauswurf]
+    description: Spieler mit Begruendung hinauswerfen
+    usage: "/kick <Spieler> [Grund...]"
+    permission: oeko.team.kick
+    permission-message: "§cDafür fehlt dir das Recht."
+  bann:
+    aliases: [ban]
+    description: Spieler mit Begruendung bannen
+    usage: "/bann <Spieler> [Dauer] [Grund...]"
+    permission: oeko.team.bann
+    permission-message: "§cDafür fehlt dir das Recht."
+  entbannen:
+    aliases: [unban, entbann]
+    description: Bann aufheben
+    usage: "/entbannen <Spieler>"
+    permission: oeko.team.bann
+    permission-message: "§cDafür fehlt dir das Recht."
+  bannliste:
+    aliases: [banlist, banns]
+    description: Alle laufenden Baenne
+    usage: "/bannliste"
+    permission: oeko.team.bann
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.team.kick:
+    description: "Spieler hinauswerfen"
+    default: op
+  oeko.team.bann:
+    description: "Spieler bannen und entbannen"
+    default: op

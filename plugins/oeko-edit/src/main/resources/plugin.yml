@@ -1,0 +1,128 @@
+name: OekoEdit
+version: ${project.version}
+main: com.oekodaddy.edit.OekoEdit
+api-version: '1.21'
+author: Ökodaddy
+description: "Eigener Welteditor - Auswahl, Fuellen, Ersetzen, Kopieren, Rueckgaengig"
+depend: [OekoAPI]
+commands:
+  oekoedit:
+    aliases: [oedit]
+    description: "Uebersicht aller Editor-Befehle"
+    permission: oeko.edit.info
+    permission-message: "§cDafür fehlt dir das Recht."
+  pos1:
+    description: "Erste Ecke der Auswahl setzen"
+    permission: oeko.edit.auswahl
+    permission-message: "§cDafür fehlt dir das Recht."
+  pos2:
+    description: "Zweite Ecke der Auswahl setzen"
+    permission: oeko.edit.auswahl
+    permission-message: "§cDafür fehlt dir das Recht."
+  fuelle:
+    aliases: [fill]
+    description: "Auswahl mit einem Block fuellen"
+    permission: oeko.edit.region.fuelle
+    permission-message: "§cDafür fehlt dir das Recht."
+  ersetze:
+    aliases: [replace]
+    description: "In der Auswahl einen Blocktyp durch einen anderen ersetzen"
+    permission: oeko.edit.region.ersetze
+    permission-message: "§cDafür fehlt dir das Recht."
+  waende:
+    aliases: [walls]
+    description: "Nur die vier Seitenflaechen der Auswahl setzen"
+    permission: oeko.edit.region.waende
+    permission-message: "§cDafür fehlt dir das Recht."
+  zylinder:
+    aliases: [cylinder, cyl]
+    description: "Zylinder um die eigene Position bauen"
+    permission: oeko.edit.form.zylinder
+    permission-message: "§cDafür fehlt dir das Recht."
+  kugel:
+    aliases: [sphere]
+    description: "Kugel um die eigene Position bauen"
+    permission: oeko.edit.form.kugel
+    permission-message: "§cDafür fehlt dir das Recht."
+  kopiere:
+    aliases: [copy]
+    description: "Auswahl in die Zwischenablage kopieren"
+    permission: oeko.edit.ablage.kopiere
+    permission-message: "§cDafür fehlt dir das Recht."
+  fuege:
+    aliases: [paste]
+    description: "Zwischenablage an der eigenen Position einfuegen"
+    permission: oeko.edit.ablage.fuege
+    permission-message: "§cDafür fehlt dir das Recht."
+  rueckgaengig:
+    aliases: [undo]
+    description: "Letzte Aenderung zuruecknehmen, bis zu 15 Schritte"
+    permission: oeko.edit.rueckgaengig
+    permission-message: "§cDafür fehlt dir das Recht."
+  anzahl:
+    aliases: [count]
+    description: "Groesse der aktuellen Auswahl anzeigen"
+    permission: oeko.edit.info
+    permission-message: "§cDafür fehlt dir das Recht."
+
+
+permissions:
+  oeko.edit.ablage.fuege:
+    description: "Aus der Ablage einfuegen"
+    default: false
+  oeko.edit.ablage.kopiere:
+    description: "In die Ablage kopieren"
+    default: false
+  oeko.edit.auswahl:
+    description: "Ecken setzen und die goldene Axt benutzen"
+    default: false
+  oeko.edit.form.kugel:
+    description: "Kugel bauen"
+    default: false
+  oeko.edit.form.zylinder:
+    description: "Zylinder bauen"
+    default: false
+  oeko.edit.info:
+    description: "Hilfe und Groesse der Auswahl"
+    default: false
+  oeko.edit.region.ersetze:
+    description: "Bloecke ersetzen"
+    default: false
+  oeko.edit.region.fuelle:
+    description: "Auswahl fuellen"
+    default: false
+  oeko.edit.region.waende:
+    description: "Waende ziehen"
+    default: false
+  oeko.edit.rueckgaengig:
+    description: "Letzte Aenderung zuruecknehmen"
+    default: false
+  oeko.edit.region.*:
+    description: "Alle Regionsbefehle"
+    default: false
+    children:
+      oeko.edit.region.fuelle: true
+      oeko.edit.region.ersetze: true
+      oeko.edit.region.waende: true
+  oeko.edit.form.*:
+    description: "Alle Formbefehle"
+    default: false
+    children:
+      oeko.edit.form.zylinder: true
+      oeko.edit.form.kugel: true
+  oeko.edit.ablage.*:
+    description: "Kopieren und Einfuegen"
+    default: false
+    children:
+      oeko.edit.ablage.kopiere: true
+      oeko.edit.ablage.fuege: true
+  oeko.edit:
+    description: "Der ganze Baukasten"
+    default: false
+    children:
+      oeko.edit.info: true
+      oeko.edit.auswahl: true
+      oeko.edit.rueckgaengig: true
+      oeko.edit.region.*: true
+      oeko.edit.form.*: true
+      oeko.edit.ablage.*: true

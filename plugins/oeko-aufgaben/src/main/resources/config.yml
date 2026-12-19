@@ -1,0 +1,82 @@
+# OekoAufgaben - Tagesaufgaben und Treuebelohnung
+#
+# Die Mechanik hinter den Quest- und Vote-Systemen der grossen Server, aber
+# auf unsere Groesse zugeschnitten: keine Serverliste zum Abstimmen, kein
+# Wettbewerb um Platz eins, sondern ein Grund, taeglich kurz reinzuschauen.
+
+# Wie viele Aufgaben je Spieler und Tag aus dem Vorrat gezogen werden.
+aufgaben-je-tag: 3
+
+# Wie oft der Fortschritt auf die Platte geschrieben wird (Sekunden).
+speichern-takt-sekunden: 120
+
+# ---------------------------------------------------------------------------
+# AUFGABENVORRAT
+#   art       woran der Fortschritt haengt:
+#               ernten     Zahl geernteter Pflanzen
+#               pflanzen   Zahl gesetzter Samen
+#               sprossen   verdiente Sprossen beim Verkauf
+#   ziel      wieviel davon noetig ist
+#   belohnung Sprossen beim Abholen
+#
+#   WICHTIG: Kennungen ohne Punkt - der Punkt ist in YAML ein Pfadtrenner.
+# ---------------------------------------------------------------------------
+aufgaben:
+
+  ernte20:
+    art: ernten
+    text: "Ernte 20 Pflanzen"
+    ziel: 20
+    belohnung: 250.0
+
+  ernte60:
+    art: ernten
+    text: "Ernte 60 Pflanzen"
+    ziel: 60
+    belohnung: 700.0
+
+  pflanze15:
+    art: pflanzen
+    text: "Pflanze 15 Samen"
+    ziel: 15
+    belohnung: 200.0
+
+  pflanze40:
+    art: pflanzen
+    text: "Pflanze 40 Samen"
+    ziel: 40
+    belohnung: 550.0
+
+  verdiene500:
+    art: sprossen
+    text: "Verdiene 500 Sprossen mit der Ernte"
+    ziel: 500
+    belohnung: 300.0
+
+  verdiene2000:
+    art: sprossen
+    text: "Verdiene 2.000 Sprossen mit der Ernte"
+    ziel: 2000
+    belohnung: 900.0
+
+  ernte150:
+    art: ernten
+    text: "Grosser Erntetag: 150 Pflanzen"
+    ziel: 150
+    belohnung: 1800.0
+
+# ---------------------------------------------------------------------------
+# TREUEBELOHNUNG
+#   Taeglich abholbar. Ein ausgelassener Tag setzt die Serie zurueck.
+#   Betrag = grundbetrag + je-tag-mehr * (Serie - 1), gedeckelt.
+# ---------------------------------------------------------------------------
+treue:
+  grundbetrag: 250.0
+  je-tag-mehr: 50.0
+  hoechstbetrag: 1000.0
+  # Zusatz obendrauf an diesen Serientagen.
+  meilensteine:
+    7: 1500.0
+    10: 3000.0
+    25: 10000.0
+    50: 25000.0

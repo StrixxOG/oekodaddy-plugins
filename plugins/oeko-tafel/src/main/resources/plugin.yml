@@ -1,0 +1,20 @@
+name: OekoTafel
+version: ${project.version}
+main: com.oekodaddy.tafel.OekoTafel
+api-version: "1.21"
+author: Ökodaddy
+description: "Seitenleiste mit Bereich, Kontostand und Spielzeit"
+depend: [OekoAPI]
+softdepend: [OekoWirtschaft]
+commands:
+  tafel:
+    aliases: [sidebar, leiste]
+    description: Seitenleiste ein- oder ausblenden
+    usage: "/tafel"
+    permission: oeko.tafel
+    permission-message: "§cDafür fehlt dir das Recht."
+
+permissions:
+  oeko.tafel:
+    description: "Die Seitenleiste umschalten"
+    default: true

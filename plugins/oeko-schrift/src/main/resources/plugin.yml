@@ -1,0 +1,18 @@
+name: OekoSchrift
+version: ${project.version}
+main: com.oekodaddy.schrift.OekoSchrift
+api-version: '1.21'
+author: Ökodaddy
+description: "Schwebende Texte in der Welt"
+depend: [OekoAPI]
+commands:
+  schrift:
+    aliases: [hologram, holo]
+    description: "Schwebende Texte setzen"
+    permission: oeko.schrift
+    permission-message: "\u00a7cDafuer fehlt dir das Recht."
+
+permissions:
+  oeko.schrift:
+    description: "Schwebende Texte anlegen und aendern"
+    default: op

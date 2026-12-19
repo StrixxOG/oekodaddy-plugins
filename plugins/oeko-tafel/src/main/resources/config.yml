@@ -1,0 +1,15 @@
+# OekoTafel - Seitenleiste am Bildschirmrand
+#
+# Welche Welt zu welchem Bereich gehoert. Steht eine Welt hier nicht,
+# wird der Name geraten: enthaelt er garten, stadt oder farm, zaehlt das.
+
+adresse: "mc.oekodaddy.com"
+takt-ticks: 40
+
+bereiche:
+  garteninsel: "Garten"
+  stadt: "Stadt"
+  farm: "Farm"
+  farm_nether: "Farm-Nether"
+  farm_end: "Farm-End"
+  world: "Spawn"

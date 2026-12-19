@@ -1,0 +1,12 @@
+name: OekoTitel
+version: ${project.version}
+main: com.oekodaddy.titel.OekoTitel
+api-version: '1.21'
+author: Ökodaddy
+description: "Kaufbare Namenstitel"
+depend: [OekoAPI,OekoWirtschaft,OekoRechte]
+commands:
+  titel:
+    aliases: [title, praefix, prefix]
+    description: "Namenstitel kaufen und tragen"
+    usage: "/titel | /titel ab | /titel liste"

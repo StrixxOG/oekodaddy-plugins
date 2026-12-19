@@ -1,0 +1,27 @@
+# OekoGruen - das Grünkonto
+#
+# Die Hausregel: Wer fällt, pflanzt nach. Hier steht, was das in Zahlen heißt.
+
+# Ein durchschnittlicher Baum hat rund sechs Stämme. Damit ein nachgepflanzter
+# Setzling einen gefällten Baum wirklich ausgleicht, muss er sechs Punkte wert
+# sein - sonst rutscht auch der Fleißigste unaufhaltsam ins Minus.
+punkte-pro-setzling: 6
+punkte-pro-stamm: 1
+
+# Sprossen pro gepflanztem Setzling. 0 schaltet die Bezahlung ab.
+lohn-pro-setzling: 2.0
+
+# Obergrenze für BEZAHLTE Setzlinge pro Spieler und Stunde.
+# Punkte gibt es immer, nur der Geldhahn ist gedrosselt - sonst wäre
+# Pflanzen-Abbauen-Wiederpflanzen eine Gelddruckmaschine.
+# 0 hebt die Grenze auf.
+bezahlte-setzlinge-pro-stunde: 30
+
+# Ab diesem Stand zahlt grüne Arbeit nicht mehr, bis wieder aufgeforstet wird.
+sperrgrenze: -10
+
+# Wie lange eine belohnte Pflanzung zurückgenommen werden kann, wenn der
+# Pflanzer seinen eigenen Setzling wieder abbaut (in Minuten).
+# Darunter fällt die Schleife "pflanzen, abbauen, woanders hinsetzen" auf null.
+# Länger = dichter, aber die Merkliste im Speicher wird größer.
+ruecknahme-fenster-minuten: 120

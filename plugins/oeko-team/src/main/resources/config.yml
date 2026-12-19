@@ -1,0 +1,16 @@
+# OekoTeam Konfiguration
+discord:
+  webhook: ""
+gruende:
+  kick:
+    - "Beleidigung"
+    - "Spam im Chat"
+    - "Bauen auf fremdem Grundstück"
+    - "Absprache ignoriert"
+    - "Cheat-Verdacht"
+  bann:
+    - "Cheating"
+    - "Griefing"
+    - "Wiederholte Beleidigung"
+    - "Werbung"
+    - "Umgehung einer Strafe"

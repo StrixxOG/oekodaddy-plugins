@@ -1,0 +1,11 @@
+# OekoTaschen - getrennte Inventare je Weltgruppe
+#
+# Jede Gruppe hat ihr eigenes Inventar: Inhalt, Ruestung, Nebenhand,
+# Endertruhe, Stufe und Fortschritt. Welten, die hier nicht stehen,
+# gehoeren zur Gruppe "standard" und teilen sich ein Inventar.
+
+gruppen:
+  # Der Garten ist eine Welt fuer sich: Samen und Ernte bleiben dort,
+  # Spitzhacke und Ruestung haben im Beet nichts verloren.
+  garten:
+    - garteninsel

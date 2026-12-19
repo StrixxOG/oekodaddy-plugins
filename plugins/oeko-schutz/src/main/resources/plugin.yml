@@ -1,0 +1,24 @@
+name: OekoSchutz
+version: ${project.version}
+main: com.oekodaddy.schutz.OekoSchutz
+api-version: '1.21'
+author: Ökodaddy
+description: "Eigener AntiCheat: Reichweite, Nuker, Fly, Speed, Erntebots"
+depend: [OekoAPI]
+commands:
+  schutz:
+    aliases: [protect, guard]
+    description: "AntiCheat ansehen und steuern"
+    permission: oeko.schutz
+    permission-message: "\u00a7cDaf\u00fcr fehlt dir das Recht."
+
+permissions:
+  oeko.schutz:
+    description: "Den Schutz ansehen und steuern"
+    default: op
+  oeko.schutz.melden:
+    description: "Alarme im Chat bekommen"
+    default: op
+  oeko.schutz.ausnahme:
+    description: "Von allen Pruefungen ausgenommen"
+    default: false
